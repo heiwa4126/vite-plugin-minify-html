@@ -69,7 +69,7 @@ pnpm build
 
 - ESM: `dist/index.mjs`
 - CJS: `dist/index.cjs`
-- Types: `dist/index.d.mts` / `dist/index.d.cts`
+- Types: `dist/index.d.mts`/`dist/index.d.cts`
 
 ## License
 
