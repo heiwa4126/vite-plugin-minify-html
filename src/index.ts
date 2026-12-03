@@ -56,6 +56,7 @@ export function minifyHtml2(): Plugin {
 					removeEmptyAttributes: true,
 					minifyCSS: true,
 					minifyJS: true,
+					minifyJSON: true,
 					minifyURLs: true,
 					continueOnMinifyError: false
 				});
