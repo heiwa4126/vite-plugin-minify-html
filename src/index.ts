@@ -39,3 +39,27 @@ export function minifyHtml(options: MinifyHtmlOptions = {}): Plugin {
 		}
 	};
 }
+
+export function minifyHtml2(): Plugin {
+	return {
+		name: "vite-plugin-minify-html-next",
+		apply: "build",
+		transformIndexHtml: {
+			order: "post",
+			handler: async (html) => {
+				const { minify } = await import("html-minifier-next");
+				return minify(html, {
+					removeComments: true,
+					collapseWhitespace: true,
+					collapseBooleanAttributes: true,
+					removeAttributeQuotes: false,
+					removeEmptyAttributes: true,
+					minifyCSS: true,
+					minifyJS: true,
+					minifyURLs: true,
+					continueOnMinifyError: false
+				});
+			}
+		}
+	};
+}
