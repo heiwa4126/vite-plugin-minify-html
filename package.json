@@ -46,11 +46,12 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"format": "oxfmt",
-		"lint": "pnpm pkg fix --loglevel=error && oxlint",
+		"lint": "oxlint",
 		"check": "oxfmt && oxlint --fix",
 		"prepublishOnly": "run-s lint test clean build",
 		"prepack": "clean-publish-scripts -c",
-		"postpack": "clean-publish-scripts -r"
+		"postpack": "clean-publish-scripts -r",
+		"lint-tsc": "tsc --noEmit"
 	},
 	"dependencies": {
 		"html-minifier-terser": "^7.2.0",
