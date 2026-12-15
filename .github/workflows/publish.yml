@@ -41,6 +41,6 @@ jobs:
       id-token: write # OIDC に必須
     steps:
       - name: Build and Publish
-        uses: heiwa4126/reusable-workflows/build-pnpm-package-and-publish@39fef53bc47265e5c301eed5c2d45397b1825a00 # v0.0.17
+        uses: heiwa4126/reusable-workflows/build-pnpm-package-and-publish@31e41ed22703bddf30a78e85bee6320de21b0d39 # v0.0.18
         with:
           checkout: true
