@@ -5,12 +5,13 @@ import { build, createServer } from "vite";
 import { describe, expect, it } from "vitest";
 import { minifyHtml2 } from "../src/index";
 
-describe("minifyHtml2", () => {
+describe("minifyHtml2 with html-minifier", () => {
 	it("minifies the final HTML in production builds but not during development", async () => {
-		const root = await mkdtemp(join(tmpdir(), "vite-minify-html-next-"));
+		const root = await mkdtemp(join(tmpdir(), "vite-minify-html-minifier-"));
 		const html = `<!doctype html>
 <html><head><style>body { color: red; }</style></head>
 <body><!-- remove me --><input disabled="disabled" title="hello world" class="">
+<script type="importmap">{ "imports": { "app": "/app.js" } }</script>
 <script>function greet() { console.log("hello"); }</script></body></html>`;
 		try {
 			await writeFile(join(root, "index.html"), html);
@@ -47,6 +48,7 @@ describe("minifyHtml2", () => {
 			expect(output).not.toContain("<!--");
 			expect(output).toContain('<input disabled title="hello world">');
 			expect(output).toContain("body{color:red}");
+			expect(output).toContain('{"imports":{"app":"/app.js"}}');
 			expect(output).toContain('function greet(){console.log("hello")}');
 
 			await writeFile(join(root, "index.html"), "<script>function broken( {</script>");

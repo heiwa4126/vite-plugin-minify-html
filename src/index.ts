@@ -42,12 +42,12 @@ export function minifyHtml(options: MinifyHtmlOptions = {}): Plugin {
 
 export function minifyHtml2(): Plugin {
 	return {
-		name: "vite-plugin-minify-html-next",
+		name: "vite-plugin-minify-html-minifier",
 		apply: "build",
 		transformIndexHtml: {
 			order: "post",
 			handler: async (html) => {
-				const { minify } = await import("html-minifier-next");
+				const { minify } = await import("html-minifier");
 				return minify(html, {
 					removeComments: true,
 					collapseWhitespace: true,

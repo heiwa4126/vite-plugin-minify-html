@@ -11,7 +11,7 @@ Vite plugin for build-time HTML minification.
 It minifies `index.html`, handles inline scripts, and safely compacts `importmap` JSON.
 
 It is mostly a thin wrapper around [html-minifier-terser](https://www.npmjs.com/package/html-minifier-terser), but it also works on Vite 8 (Rolldown).
-Alternatively, `minifyHtml2()` uses [html-minifier-next](https://www.npmjs.com/package/html-minifier-next).
+Alternatively, `minifyHtml2()` uses [html-minifier](https://www.npmjs.com/package/html-minifier).
 Node.js 22.13 or later is required.
 
 ## Installation
@@ -41,7 +41,7 @@ minifyHtml({
 });
 ```
 
-For the HTML Minifier Next variant, use `minifyHtml2()` instead of `minifyHtml()`:
+For the HTML Minifier variant, use `minifyHtml2()` instead of `minifyHtml()`:
 
 ```ts
 import { defineConfig } from "vite";
@@ -53,9 +53,9 @@ export default defineConfig({
 ```
 
 `minifyHtml2()` removes comments, collapses whitespace and boolean attributes, removes
-empty attributes, and minifies inline CSS, JavaScript and URLs. Attribute quotes are
-preserved. Unlike `minifyHtml()`, it does not accept `dropConsole` or `dropDebugger`
-options or enable importmap JSON minification.
+empty attributes, and minifies inline CSS, JavaScript, URLs and JSON (including importmaps).
+Attribute quotes are preserved. Unlike `minifyHtml()`, it does not accept `dropConsole`
+or `dropDebugger` options.
 
 ## Development
 

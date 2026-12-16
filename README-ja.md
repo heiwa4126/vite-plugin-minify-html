@@ -11,7 +11,7 @@ Vite のビルド時に`index.html`を圧縮するプラグインです。
 インラインスクリプトも圧縮し、`importmap`の JSON は安全に 1 行化します。
 
 ほぼ [html-minifier-terser](https://www.npmjs.com/package/html-minifier-terser)をラップしただけですが、Vite 8 (Rolldown)でも動きます。
-別の選択肢として、`minifyHtml2()`は [html-minifier-next](https://www.npmjs.com/package/html-minifier-next) を使用します。
+別の選択肢として、`minifyHtml2()`は [html-minifier](https://www.npmjs.com/package/html-minifier) を使用します。
 Node.js 22.13 以上が必要です。
 
 ## インストール
@@ -41,7 +41,7 @@ minifyHtml({
 });
 ```
 
-HTML Minifier Next を使う場合は、`minifyHtml()`の代わりに`minifyHtml2()`を指定します。
+HTML Minifier を使う場合は、`minifyHtml()`の代わりに`minifyHtml2()`を指定します。
 
 ```ts
 import { defineConfig } from "vite";
@@ -53,9 +53,8 @@ export default defineConfig({
 ```
 
 `minifyHtml2()`はコメントと空属性を削除し、空白や真偽属性、インライン CSS、
-JavaScript、URL を圧縮します。属性の引用符は保持します。
-`minifyHtml()`と異なり、`dropConsole`・`dropDebugger`オプションや
-importmap JSON の圧縮には対応していません。
+JavaScript、URL、JSON（importmap を含む）を圧縮します。属性の引用符は保持します。
+`minifyHtml()`と異なり、`dropConsole`・`dropDebugger`オプションには対応していません。
 
 ## 開発
 

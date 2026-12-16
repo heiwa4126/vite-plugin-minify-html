@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      html-minifier-next:
-        specifier: ^9.1.4
-        version: 9.1.4
+      html-minifier:
+        specifier: ^5.5.3
+        version: 5.5.3
       html-minifier-terser:
         specifier: ^7.2.0
         version: 7.2.0
@@ -847,21 +847,20 @@ packages:
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
 
-  html-minifier-next@9.1.4:
-    resolution: {integrity: sha512-otyPIfx6BtQ+PmPxX0qDYomi1GMeoIWbioi8ErcVHdMpv/NxNS32VV2XJFjxr7Gd7xDFZJKDA7pQZua4M4bHPw==}
+  html-minifier-terser@7.2.0:
+    resolution: {integrity: sha512-tXgn3QfqPIpGl9o+K5tpcj3/MN4SfLtsx2GWwBC3SSd0tXQGyF3gsSqad8loJgKZGM3ZxbYDd5yhiBIdWpmvLA==}
+    engines: {node: ^14.13.1 || >=16.0.0}
+    hasBin: true
+
+  html-minifier@5.5.3:
+    resolution: {integrity: sha512-HCnxcoAiGX7gNEaaZoqoc0uiPPfbv6moWEQxUq1XN5oeiEk4b1+oieMfxEtjPBkaLb/KVjhfxIYDH9b02KY22Q==}
     engines: {node: '>=22.13'}
-    deprecated: Continued as html-minifier; see https://meiert.com/blog/html-minifier-next-to-html-minifier/
     hasBin: true
     peerDependencies:
       '@swc/core': ^1.15.7
     peerDependenciesMeta:
       '@swc/core':
         optional: true
-
-  html-minifier-terser@7.2.0:
-    resolution: {integrity: sha512-tXgn3QfqPIpGl9o+K5tpcj3/MN4SfLtsx2GWwBC3SSd0tXQGyF3gsSqad8loJgKZGM3ZxbYDd5yhiBIdWpmvLA==}
-    engines: {node: ^14.13.1 || >=16.0.0}
-    hasBin: true
 
   import-without-cache@0.4.1:
     resolution: {integrity: sha512-vXoV9PjKHEednCUu01e98TkImxy67e3BJXbTIOmIq4Hyzw3IAwYRcuPkfeTzJzwyyts4kjuA73x+pWJLc4f86A==}
@@ -1780,14 +1779,6 @@ snapshots:
 
   hookable@6.1.2: {}
 
-  html-minifier-next@9.1.4:
-    dependencies:
-      commander: 15.1.0
-      entities: 9.0.0
-      lightningcss: 1.33.0
-      svgo: 4.1.0
-      terser: 5.51.4
-
   html-minifier-terser@7.2.0:
     dependencies:
       camel-case: 4.1.2
@@ -1796,6 +1787,15 @@ snapshots:
       entities: 4.5.0
       param-case: 3.0.4
       relateurl: 0.2.7
+      terser: 5.51.4
+
+  html-minifier@5.5.3:
+    dependencies:
+      acorn: 8.19.2
+      commander: 15.1.0
+      entities: 9.0.0
+      lightningcss: 1.33.0
+      svgo: 4.1.0
       terser: 5.51.4
 
   import-without-cache@0.4.1: {}
