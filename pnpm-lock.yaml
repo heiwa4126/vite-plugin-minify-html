@@ -10,7 +10,7 @@ importers:
     dependencies:
       html-minifier:
         specifier: ^5.5.3
-        version: 5.5.3
+        version: 5.6.4
       html-minifier-terser:
         specifier: ^7.2.0
         version: 7.2.0
@@ -754,8 +754,8 @@ packages:
     engines: {node: ^14.13.1 || >=16.0.0}
     hasBin: true
 
-  html-minifier@5.5.3:
-    resolution: {integrity: sha512-HCnxcoAiGX7gNEaaZoqoc0uiPPfbv6moWEQxUq1XN5oeiEk4b1+oieMfxEtjPBkaLb/KVjhfxIYDH9b02KY22Q==}
+  html-minifier@5.6.4:
+    resolution: {integrity: sha512-HhnY1O8Ln33RjLm6mZkMcTXBD2CKO5DSbaiCVnAfJyvtM6xLwCwuzyPFztWeORaGIp8fYVojhHl3vYQbPBCsgQ==}
     engines: {node: '>=22.13'}
     hasBin: true
     peerDependencies:
@@ -1637,7 +1637,7 @@ snapshots:
       relateurl: 0.2.7
       terser: 5.51.4
 
-  html-minifier@5.5.3:
+  html-minifier@5.6.4:
     dependencies:
       acorn: 8.19.2
       commander: 15.1.0
